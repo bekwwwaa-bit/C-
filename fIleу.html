@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок</title>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Prompt Alert</h1>
+        <p>Нажмите кнопку, задайте вопрос с помощью prompt, ответ будет показан через alert.</p>
+        <div>
+            <button id="startBtn">Начать</button>
+        </div>
+        <div class="log" id="log">Журнал: пока действий нет.</div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const log = document.getElementById('log');
+
+        function appendLog(text) {
+            const time = new Date().toLocaleTimeString();
+            if (log.textContent === 'Журнал: пока действий нет.') log.textContent = '';
+            log.textContent += `[${time}] ${text}\n`;
+        }
+
+        startBtn.addEventListener('click', () => {
+            const name = prompt('Введите ваше имя:');
+
+            if (name === null) {
+                appendLog('Пользователь отказался вводить имя.');
+                alert('Вы отказались вводить имя.');
+                return;
+            }
+
+            const trimmedName = name.trim();
+            if (trimmedName === '') {
+                appendLog('Пользователь ввел пустое имя.');
+                alert('Имя не должно быть пустым. Попробуйте еще раз.');
+                return;
+            }
+
+            let ageRaw = prompt(`Здравствуйте, ${trimmedName}! Сколько вам лет? (только цифрами)`);
+            if (ageRaw === null) {
+                appendLog('Пользователь отказался вводить возраст.');
+                alert('Вы отказались вводить возраст.');
+                return;
+            }
+
+            ageRaw = ageRaw.trim();
+            const age = Number(ageRaw);
+
+            if (ageRaw === '' || Number.isNaN(age) || !Number.isFinite(age) || age < 0) {
+                appendLog(`Введен неверный возраст: "${ageRaw}"`);
+                alert('Ошибка: возраст должен быть положительным числом. Начните заново.');
+                return;
+            }
+
+            const isCorrect = confirm(`Вы: ${trimmedName}, ваш возраст: ${age}. Верно?`);
+            if (!isCorrect) {
+                appendLog('Пользователь не подтвердил данные.');
+                alert('Данные не подтверждены. Начните заново.');
+                return;
+            }
+
+            alert(`Добро пожаловать, ${trimmedName}! Ваш возраст — ${age}.`);
+            appendLog(`Пользователь подтвердил и принят: ${trimmedName}, ${age} лет.`);
+
+            if (age < 18) {
+                appendLog('Пользователь — несовершеннолетний (младше 18).');
+                alert('Внимание: вы еще не достигли совершеннолетия.');
+            } else {
+                appendLog('Пользователь — взрослый (18 и старше).');
+                alert('Отлично — вы взрослый!');
+            }
+        });
+    </script>
+</body>
+
+</html>
